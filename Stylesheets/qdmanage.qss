@@ -1,0 +1,84 @@
+/* Color the tab with the highlight color */
+
+QSplitter::handle
+{
+    background: rgb(30,30,30);
+    border-color: palette(highlight);
+}
+
+ads--CDockWidgetTab[focused="true"] > #tabCloseButton
+{	
+	background: rgb(91, 91, 91);
+	border-color: palette(highlight);
+	border-radius: 4px;
+	/*qproperty-icon: url(Icons/close.png)*/
+}
+
+ads--CDockWidgetTab[focused="false"] > #tabCloseButton
+{	
+	backgroundbackground: rgb(91, 91, 91);
+	border-color: palette(highlight);
+	border-radius: 4px;
+	/*qproperty-icon: url(Icons/close.png)*/
+}
+
+ads--CDockWidgetTab[focused="true"] > #tabCloseButton:hover
+{
+	background: rgba(255, 255, 255, 48);
+}
+
+ads--CDockWidgetTab[focused="true"] > #tabCloseButton:pressed
+{
+	background: 1px solid palette(highlight);
+}
+
+ads--CDockWidgetTab[focused="true"] QLabel
+{	
+    color: palette(highlight);
+}
+
+ads--CDockContainerWidget
+{
+	background: rgb(30, 30, 30);
+} 
+
+ads--CDockAreaWidget
+{
+	background: rgb(30,30,30);
+	border-bottom-right-radius 8px;
+	border-bottom-left-radius: 8px; 
+}
+
+ads--CDockWidgetTab[focused="true"]
+{
+	background: rgb(66,66,66);
+    border-top-left-radius: 8px;
+    border-color: palette(highlight);
+}
+
+ads--CDockWidgetTab[focused="false"]
+{
+	background: rgb(66,66,66);
+    border-top-left-radius: 8px;
+}
+
+ads--CDockAreaTabBar #tabsContainerWidget
+{
+	background: rgb(30, 30, 30);
+}
+
+ads--CDockAreaWidget[focused="true"] ads--CDockAreaTitleBar
+{
+	background: rgb(66,66,66);
+	border-top-right-radius: 8px;
+	border-bottom: 2px solid palette(highlight);
+	/*padding-bottom: 0px;*/
+}
+
+ads--CDockAreaWidget[focused="false"] ads--CDockAreaTitleBar
+{
+	background: rgb(66,66,66);
+	border-top-right-radius: 8px;
+	border-bottom: 2px solid rgb(30,30,30);
+	/*padding-bottom: 0px;*/
+}
