@@ -1,0 +1,89 @@
+#version 450
+
+layout (local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout (set = 0, binding = 2, rgba8) uniform image2D colorBuffer;
+
+struct PointLight {
+    vec4 position; // ignore w
+    vec4 color; // w is intensity
+};
+
+shared uint foo;
+
+layout(set = 0, binding = 0) uniform GlobalUbo {
+	mat4 projection;
+    mat4 view;
+    mat4 invView;
+    vec4 srnSize;
+    vec4 ambientLightColor; // w is intensity
+    PointLight pointLights[10];
+    int numLights;
+} ubo;
+
+struct Sphere {
+    vec3 center;
+    float radius;
+    vec3 color;
+};
+
+struct Camera {
+    vec3 position;
+    vec3 forwards;
+    vec3 right;
+    vec3 up;
+};
+
+struct Ray {
+    vec3 origin;
+    vec3 direction;
+};
+
+bool sphere_Hit(Ray ray, Sphere sphere);
+
+void main() {
+    // BASIC ORIGIN RAY DETERMINATION
+    ivec2 screen_pos = ivec2(gl_GlobalInvocationID.x, gl_GlobalInvocationID.y);
+    ivec2 screen_size = imageSize(colorBuffer);
+    int xsize = int(gl_GlobalInvocationID.x / screen_size.y);
+    int ysize = int(gl_GlobalInvocationID.x % screen_size.y);
+    float horizontalCoefficient = (float(xsize) * 2 - screen_size.x) / screen_size.x;
+    float verticalCoefficient = (float(ysize) * 2 - screen_size.y) / screen_size.x;
+    ////////////
+
+    vec3 pixel_color = vec3(0.5, 0.0, 0.25);
+    
+    // CAMERA AND SPHERE SETTINGS
+    Camera camera;
+    camera.position = vec3(0.0);
+    camera.forwards = vec3(1.0, 0.0, 0.0);
+    camera.right = vec3(0.0, -1.0, 0.0);
+    camera.up = vec3(0.0, 0.0, 1.0);
+
+    Sphere sphere;
+    sphere.center = vec3(3.0, 0.0, 0.0);
+    sphere.radius = 1.0;
+    sphere.color = vec3(1.0, 0.3, 0.7);
+    ////////////
+
+    // FINAL ORIGIN RAY SETTINGS
+    Ray ray;
+    ray.origin = camera.position;
+    ray.direction = camera.forwards + horizontalCoefficient * camera.right + verticalCoefficient * camera.up;
+    ////////////
+
+    if (sphere_Hit(ray, sphere)) {
+        pixel_color = sphere.color;
+    }
+
+    imageStore(colorBuffer, ivec2(xsize, ysize), vec4(pixel_color, 1.0));
+}
+
+bool sphere_Hit(Ray ray, Sphere sphere) {
+
+    float a = dot(ray.direction, ray.direction);
+    float b = 2.0 * dot(ray.direction, ray.origin - sphere.center);
+    float c = dot(ray.origin - sphere.center, ray.origin - sphere.center) - sphere.radius * sphere.radius;
+    float discriminant = b*b - 4.0*a*c;
+
+    return discriminant > 0;
+}
