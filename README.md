@@ -18,7 +18,7 @@ This project is developed for educational purposes to explore Vulkan rendering, 
 
 ---
 
-## Requirements
+## Requirements (Add glm, QTADS, Vulkan src files and tinyobjloader into the Vender folder)
 
 The following dependencies are required to build and run the project:
 
